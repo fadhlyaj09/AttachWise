@@ -25,6 +25,7 @@ export default function QuizPage() {
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [isLoading, setIsLoading] = useState(false);
+  const [isAnswerSelected, setIsAnswerSelected] = useState(false);
 
   const totalQuestions = questions.length;
   const progress = ((currentStep + 1) / totalQuestions) * 100;
@@ -32,6 +33,7 @@ export default function QuizPage() {
 
   const handleAnswerChange = (questionId: number, value: string) => {
     setAnswers(prev => ({ ...prev, [questionId]: parseInt(value, 10) }));
+    setIsAnswerSelected(true);
   };
 
   const handleNext = () => {
@@ -45,12 +47,14 @@ export default function QuizPage() {
     }
     if (currentStep < totalQuestions - 1) {
       setCurrentStep(currentStep + 1);
+      setIsAnswerSelected(answers[questions[currentStep + 1].id] !== undefined);
     }
   };
 
   const handleBack = () => {
     if (currentStep > 0) {
       setCurrentStep(currentStep - 1);
+      setIsAnswerSelected(true); // Always allow going next after going back
     }
   };
 
@@ -138,6 +142,7 @@ export default function QuizPage() {
                   "flex items-center space-x-3 p-4 border rounded-md transition-colors cursor-pointer",
                   answers[currentQuestion.id] === value && "bg-primary/10 border-primary"
                 )}
+                onClick={() => handleAnswerChange(currentQuestion.id, value.toString())}
               >
                 <RadioGroupItem value={value.toString()} id={`q${currentQuestion.id}-r${value}`} />
                 <span className="flex-1 text-base">
@@ -152,7 +157,7 @@ export default function QuizPage() {
               Back
             </Button>
             {currentStep < totalQuestions - 1 ? (
-              <Button onClick={handleNext} disabled={isLoading || answers[currentQuestion.id] === undefined}>
+              <Button onClick={handleNext} disabled={isLoading || !isAnswerSelected}>
                 Next
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
