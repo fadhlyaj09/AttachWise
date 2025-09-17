@@ -45,13 +45,19 @@ export default function Home() {
       <section className="py-20 bg-muted/50">
         <div className="container grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
           {features.map((feature, index) => (
-            <div key={index} className="flex flex-col items-center">
-              <div className="bg-primary/10 p-4 rounded-full mb-4">
-                {feature.icon}
-              </div>
-              <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
-              <p className="text-muted-foreground">{feature.description}</p>
-            </div>
+            <Link key={index} href="/quiz" className="block">
+              <Card className="h-full transform transition-transform hover:-translate-y-2 hover:shadow-xl">
+                <CardHeader className="items-center">
+                  <div className="bg-primary/10 p-4 rounded-full mb-4">
+                    {feature.icon}
+                  </div>
+                  <CardTitle className="text-xl">{feature.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">{feature.description}</p>
+                </CardContent>
+              </Card>
+            </Link>
           ))}
         </div>
       </section>
