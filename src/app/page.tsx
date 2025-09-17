@@ -45,7 +45,7 @@ export default function Home() {
       <section className="py-20 bg-muted/50">
         <div className="container grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
           {features.map((feature, index) => (
-            <Link key={index} href="/quiz" className="block">
+            <Link key={index} href="/quiz" className="block h-full">
               <Card className="h-full transform transition-transform hover:-translate-y-2 hover:shadow-xl">
                 <CardHeader className="items-center">
                   <div className="bg-primary/10 p-4 rounded-full mb-4">
