@@ -1,13 +1,56 @@
+'use client';
+
 import Link from 'next/link';
-import { Suspense } from 'react';
-import { notFound } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
+import { useSearchParams, notFound } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Lightbulb, Target, BookOpen, RefreshCw } from 'lucide-react';
+import { Lightbulb, Target, BookOpen, RefreshCw, Sparkles, TrendingUp, Loader2 } from 'lucide-react';
 import type { AnalyzeAttachmentStyleOutput } from '@/ai/flows/analyze-attachment-style';
+import { trackAttachmentStyleProgress, TrackAttachmentStyleProgressOutput } from '@/ai/flows/track-attachment-style-progress';
 
-function ReportDisplay({ data }: { data: string | undefined }) {
+type StoredReport = AnalyzeAttachmentStyleOutput & {
+    answers: Record<number, number>;
+    scores: Record<string, number>;
+}
+
+function ReportDisplay() {
+  const searchParams = useSearchParams();
+  const data = searchParams.get('data');
+  const prevData = searchParams.get('prevData');
+  
+  const [progressReport, setProgressReport] = useState<TrackAttachmentStyleProgressOutput | null>(null);
+  const [isLoadingProgress, setIsLoadingProgress] = useState(false);
+
+  useEffect(() => {
+    if (prevData) {
+      const analyzeProgress = async () => {
+        setIsLoadingProgress(true);
+        try {
+          const currentReport: StoredReport = JSON.parse(decodeURIComponent(data!));
+          const previousReport: StoredReport = JSON.parse(decodeURIComponent(prevData));
+
+          const input = {
+            previousAnswers: Object.values(previousReport.answers),
+            currentAnswers: Object.values(currentReport.answers),
+            previousScores: previousReport.scores,
+            currentScores: currentReport.scores,
+          };
+          const result = await trackAttachmentStyleProgress(input);
+          setProgressReport(result);
+        } catch (error) {
+          console.error("Failed to track progress:", error);
+          // Handle error silently for now
+        } finally {
+          setIsLoadingProgress(false);
+        }
+      };
+      analyzeProgress();
+    }
+  }, [data, prevData]);
+
+
   if (!data) {
     return notFound();
   }
@@ -39,6 +82,40 @@ function ReportDisplay({ data }: { data: string | undefined }) {
                 )}
             </CardContent>
         </Card>
+
+      {isLoadingProgress && (
+        <Card>
+          <CardHeader className="flex flex-row items-center gap-4">
+             <Loader2 className="h-8 w-8 text-primary animate-spin" />
+            <div>
+              <CardTitle className="text-2xl">Analyzing Your Progress...</CardTitle>
+              <CardDescription>Our AI is comparing your results to track your growth.</CardDescription>
+            </div>
+          </CardHeader>
+        </Card>
+      )}
+      
+      {progressReport && (
+        <Card className="bg-green-50 border-green-200 dark:bg-green-950 dark:border-green-800">
+           <CardHeader className="flex flex-row items-center gap-4">
+             <TrendingUp className="h-8 w-8 text-green-600 dark:text-green-400" />
+             <div>
+                <CardTitle className="text-2xl text-green-900 dark:text-green-200">Your Progress Report</CardTitle>
+                <CardDescription className="text-green-700 dark:text-green-300">See how your attachment style is evolving.</CardDescription>
+             </div>
+           </CardHeader>
+           <CardContent className="space-y-4">
+                <div>
+                    <h4 className="font-semibold text-lg">Progress Analysis</h4>
+                    <p className="text-base leading-relaxed">{progressReport.progressAnalysis}</p>
+                </div>
+                <div>
+                    <h4 className="font-semibold text-lg">Areas for Growth</h4>
+                    <p className="text-base leading-relaxed">{progressReport.areasForGrowth}</p>
+                </div>
+           </CardContent>
+        </Card>
+      )}
 
       <Card>
         <CardHeader className="flex flex-row items-center gap-4">
@@ -75,11 +152,17 @@ function ReportDisplay({ data }: { data: string | undefined }) {
         </CardContent>
       </Card>
       
-      <div className="text-center pt-6 space-x-4">
+      <div className="text-center pt-6 space-y-4 md:space-y-0 md:space-x-4">
         <Link href="/quiz">
           <Button>
             <RefreshCw className="mr-2 h-4 w-4" />
             Retake the Quiz
+          </Button>
+        </Link>
+        <Link href="/chat" passHref>
+          <Button variant="outline">
+              <Sparkles className="mr-2 h-4 w-4" />
+              Chat with AI
           </Button>
         </Link>
         <Button variant="outline" disabled>
@@ -91,11 +174,12 @@ function ReportDisplay({ data }: { data: string | undefined }) {
   );
 }
 
-export default function ReportPage({ searchParams }: { searchParams: { data?: string } }) {
+
+export default function ReportPage() {
   return (
     <div className="container mx-auto max-w-3xl py-12 px-4">
         <Suspense fallback={<div className="text-center">Loading your report...</div>}>
-            <ReportDisplay data={searchParams.data} />
+            <ReportDisplay />
         </Suspense>
     </div>
   );

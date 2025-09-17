@@ -12,6 +12,7 @@ import { useToast } from '@/hooks/use-toast';
 import { questions } from '@/lib/questions';
 import { analyzeAttachmentStyle } from '@/ai/flows/analyze-attachment-style';
 import { cn } from '@/lib/utils';
+import type { AnalyzeAttachmentStyleOutput } from '@/ai/flows/analyze-attachment-style';
 
 type Answers = Record<number, number>;
 
@@ -79,10 +80,22 @@ export default function QuizPage() {
         secure: scores.secure / counts.secure,
       };
 
-      const result = await analyzeAttachmentStyle({ answers, scores: finalScores });
-      const reportData = encodeURIComponent(JSON.stringify(result));
+      const result: AnalyzeAttachmentStyleOutput = await analyzeAttachmentStyle({ answers, scores: finalScores });
       
-      router.push(`/report?data=${reportData}`);
+      // Save current result to local storage for progress tracking
+      const previousResult = localStorage.getItem('attachmentReport');
+      const reportToStore = { ...result, answers, scores: finalScores };
+      localStorage.setItem('attachmentReport', JSON.stringify(reportToStore));
+
+      const reportData = encodeURIComponent(JSON.stringify(result));
+      const previousReportData = previousResult ? encodeURIComponent(previousResult) : undefined;
+      
+      let url = `/report?data=${reportData}`;
+      if (previousReportData) {
+        url += `&prevData=${previousReportData}`;
+      }
+      
+      router.push(url);
 
     } catch (error) {
       console.error('Failed to get analysis:', error);

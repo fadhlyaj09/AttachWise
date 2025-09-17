@@ -12,10 +12,10 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const TrackAttachmentStyleProgressInputSchema = z.object({
-  previousAnswers: z.array(z.number()).describe('The user\'s previous quiz answers (an array of numbers).'),
-  currentAnswers: z.array(z.number()).describe('The user\'s current quiz answers (an array of numbers).'),
-  previousScores: z.record(z.number()).describe('The user\'s previous attachment style scores.'),
-  currentScores: z.record(z.number()).describe('The user\'s current attachment style scores.'),
+  previousAnswers: z.array(z.number()).describe("The user's previous quiz answers (an array of numbers, scale 1-5)."),
+  currentAnswers: z.array(z.number()).describe("The user's current quiz answers (an array of numbers, scale 1-5)."),
+  previousScores: z.record(z.number()).describe("The user's previous attachment style scores (anxious, avoidant, secure)."),
+  currentScores: z.record(z.number()).describe("The user's current attachment style scores (anxious, avoidant, secure)."),
 });
 export type TrackAttachmentStyleProgressInput = z.infer<
   typeof TrackAttachmentStyleProgressInputSchema
@@ -24,8 +24,8 @@ export type TrackAttachmentStyleProgressInput = z.infer<
 const TrackAttachmentStyleProgressOutputSchema = z.object({
   progressAnalysis: z
     .string()
-    .describe('A narrative analysis of the user\'s attachment style progress over time.'),
-  areasForGrowth: z.string().describe('Specific areas identified for further growth and development.'),
+    .describe("A narrative analysis of the user's attachment style progress over time, highlighting shifts toward or away from security."),
+  areasForGrowth: z.string().describe('Specific areas identified for further growth and development based on the comparison.'),
 });
 export type TrackAttachmentStyleProgressOutput = z.infer<
   typeof TrackAttachmentStyleProgressOutputSchema
@@ -47,16 +47,21 @@ const prompt = ai.definePrompt({
   },
   prompt: `You are an AI expert in attachment theory, analyzing changes in a user's attachment style over time.
 
-Analyze the user's previous and current quiz answers and scores to identify meaningful changes and areas for growth.
+Compare the user's previous and current quiz results to identify meaningful changes and areas for growth. A higher secure score is better. Lower anxious and avoidant scores are better.
 
-Previous Answers: {{{previousAnswers}}}
-Current Answers: {{{currentAnswers}}}
-Previous Scores: {{{previousScores}}}
-Current Scores: {{{currentScores}}}
+Previous Scores:
+- Anxious: {{previousScores.anxious}}
+- Avoidant: {{previousScores.avoidant}}
+- Secure: {{previousScores.secure}}
+
+Current Scores:
+- Anxious: {{currentScores.anxious}}
+- Avoidant: {{currentScores.avoidant}}
+- Secure: {{currentScores.secure}}
 
 Task:
-- Provide a concise narrative analysis (3-4 sentences) of the user's attachment style progress, highlighting any significant changes.
-- Identify 2-3 specific areas where the user can focus their efforts for further growth and development.
+- Provide a concise, encouraging narrative analysis (3-4 sentences) of the user's progress. Highlight positive changes (e.g., increased security, decreased anxiety/avoidance) and explain what they might mean. If things have gotten worse, be gentle and frame it as an opportunity for awareness.
+- Identify 1-2 specific areas for continued growth based on the score changes. For example, if avoidance decreased but anxiety increased, suggest focusing on managing anxiety.
 `,
 });
 
