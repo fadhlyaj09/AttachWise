@@ -15,6 +15,8 @@ import { analyzeAttachmentStyle } from '@/ai/flows/analyze-attachment-style';
 import { cn } from '@/lib/utils';
 import type { AnalyzeAttachmentStyleOutput } from '@/ai/flows/analyze-attachment-style';
 
+export const maxDuration = 60; // Increase timeout to 60 seconds
+
 type Answers = Record<number, number>;
 
 export default function QuizPage() {
