@@ -1,25 +1,48 @@
+
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, BrainCircuit, HeartHandshake, Star } from 'lucide-react';
+import { ArrowRight, BrainCircuit, LineChart, MessageSquare } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 export default function Home() {
+  const router = useRouter();
+
+  const handleReportClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const report = localStorage.getItem('attachmentReport');
+    if (report) {
+      const reportData = encodeURIComponent(report);
+      router.push(`/report?data=${reportData}`);
+    } else {
+      // If no report, go to quiz first
+      router.push('/quiz');
+    }
+  };
+
   const features = [
     {
       icon: <BrainCircuit className="h-8 w-8 text-primary" />,
-      title: 'Scientific Quiz',
-      description: 'Answer questions designed to pinpoint your attachment tendencies.',
+      title: 'Take the Quiz',
+      description: 'Discover your attachment style by answering a series of insightful questions.',
+      href: '/quiz',
+      onClick: undefined,
     },
     {
-      icon: <Star className="h-8 w-8 text-primary" />,
-      title: 'AI-Powered Insights',
-      description: 'Receive a personalized, nuanced analysis that goes beyond basic labels.',
+      icon: <LineChart className="h-8 w-8 text-primary" />,
+      title: 'Track Your Progress',
+      description: 'Retake the quiz to see how your attachment style evolves and gain new insights.',
+      href: '/report',
+      onClick: handleReportClick,
     },
     {
-      icon: <HeartHandshake className="h-8 w-8 text-primary" />,
-      title: 'Actionable Tips',
-      description: 'Get practical advice tailored to your style to foster healthier relationships.',
+      icon: <MessageSquare className="h-8 w-8 text-primary" />,
+      title: 'Chat with AI',
+      description: 'Ask questions and explore your attachment style further with a personal AI guide.',
+      href: '/chat',
+      onClick: undefined,
     },
   ];
 
@@ -45,7 +68,17 @@ export default function Home() {
       <section className="py-20 bg-muted/50">
         <div className="container grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
           {features.map((feature, index) => (
-            <Link key={index} href="/quiz" className="block h-full">
+            <Link 
+              key={index} 
+              href={feature.href} 
+              onClick={(e) => {
+                if(feature.onClick) {
+                  e.preventDefault();
+                  feature.onClick(e);
+                }
+              }}
+              className="block h-full"
+            >
               <Card className="h-full transform transition-transform hover:-translate-y-2 hover:shadow-xl">
                 <CardHeader className="items-center">
                   <div className="bg-primary/10 p-4 rounded-full mb-4">
