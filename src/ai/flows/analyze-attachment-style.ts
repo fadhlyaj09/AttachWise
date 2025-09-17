@@ -50,7 +50,7 @@ const prompt = ai.definePrompt({
   name: 'analyzeAttachmentStylePrompt',
   input: {schema: AnalyzeAttachmentStyleInputSchema},
   output: {schema: AnalyzeAttachmentStyleOutputSchema},
-  prompt: `You are a psychologist specializing in attachment theory. Based on the user's quiz answers and scores, provide an analysis.
+  prompt: `You are a psychologist specializing in attachment theory. Based on the user's quiz answers and scores, provide an analysis. All output must be in English.
 
 User Answers:
 {% for question, answer in answers %}\n{{question}}: {{answer}}\n{% endfor %}\n\nAttachment Style Scores:
