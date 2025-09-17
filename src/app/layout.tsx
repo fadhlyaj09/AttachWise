@@ -29,6 +29,7 @@ export default function RootLayout({
           'min-h-screen bg-background font-body antialiased',
           'font-body'
         )}
+        suppressHydrationWarning={true}
       >
         <div className="relative flex min-h-screen flex-col bg-background">
           <Header />
