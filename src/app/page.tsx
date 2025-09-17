@@ -68,13 +68,15 @@ export default function Home() {
             <CardHeader className="text-center">
               <CardTitle className="text-2xl">How does it work?</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-6 text-center">
+            <CardContent className="text-center">
                 <p className="text-muted-foreground">
                   Our quiz presents you with a series of reflective statements about relationships. Based on your responses, our system calculates your baseline attachment scores. Then, our advanced AI analyzes the unique patterns in your answers to generate a personalized report that reveals your dominant attachment style, any secondary tendencies, and provides you with custom-tailored advice for personal growth.
                 </p>
-                <Link href="/quiz">
-                  <Button variant="outline">Discover Your Style</Button>
-                </Link>
+                <div className="mt-6">
+                  <Link href="/quiz">
+                    <Button variant="outline">Discover Your Style</Button>
+                  </Link>
+                </div>
             </CardContent>
           </Card>
         </div>
