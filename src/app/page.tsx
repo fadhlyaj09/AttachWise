@@ -3,11 +3,8 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight, BrainCircuit, HeartHandshake, Star } from 'lucide-react';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
-  const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
-
   const features = [
     {
       icon: <BrainCircuit className="h-8 w-8 text-primary" />,
@@ -28,7 +25,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col">
-      <section className="relative w-full pt-20 pb-24 md:pt-28 md:pb-32 text-center">
+      <section className="relative w-full pt-20 pb-24 md:pt-28 md:pb-32 text-center bg-gradient-to-b from-background to-secondary">
         <div className="container z-10 relative">
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-4">
             Understand Your Connections.
@@ -43,15 +40,6 @@ export default function Home() {
             </Button>
           </Link>
         </div>
-        {heroImage && (
-          <Image
-            src={heroImage.imageUrl}
-            alt={heroImage.description}
-            data-ai-hint={heroImage.imageHint}
-            fill
-            className="object-cover opacity-10"
-          />
-        )}
       </section>
 
       <section className="py-20 bg-muted/50">
