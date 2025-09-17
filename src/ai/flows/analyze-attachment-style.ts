@@ -50,19 +50,19 @@ const prompt = ai.definePrompt({
   name: 'analyzeAttachmentStylePrompt',
   input: {schema: AnalyzeAttachmentStyleInputSchema},
   output: {schema: AnalyzeAttachmentStyleOutputSchema},
-  prompt: `Anda adalah seorang psikolog ahli dalam teori kelekatan. Berdasarkan jawaban kuis dan skor pengguna, berikan analisis dalam Bahasa Indonesia.
+  prompt: `You are a psychologist specializing in attachment theory. Based on the user's quiz answers and scores, provide an analysis.
 
-Jawaban Pengguna (diterjemahkan):
-{% for question, answer in answers %}\n{{question}}: {{answer}}\n{% endfor %}\n\nSkor Gaya Kelekatan:
-Cemas (Anxious): {{scores.anxious}}
-Menghindar (Avoidant): {{scores.avoidant}}
-Aman (Secure): {{scores.secure}}
+User Answers:
+{% for question, answer in answers %}\n{{question}}: {{answer}}\n{% endfor %}\n\nAttachment Style Scores:
+Anxious: {{scores.anxious}}
+Avoidant: {{scores.avoidant}}
+Secure: {{scores.secure}}
 
-Tugas:
-- Tentukan gaya kelekatan dominan dan sekunder (jika ada). Gaya kelekatan meliputi: Aman (Secure), Cemas (Anxious), Menghindar (Avoidant), Takut/Tidak Teratur (Fearful/Disorganized).
-- Buat analisis naratif singkat (3-4 kalimat) yang dipersonalisasi tentang gaya kelekatan pengguna, berikan wawasan mendalam dan contoh kehidupan nyata jika relevan.
-- Berikan 2-3 tips praktis dan dapat ditindaklanjuti untuk pengembangan diri, yang disesuaikan dengan gaya kelekatan pengguna.
-- Semua output harus dalam Bahasa Indonesia.`,
+Task:
+- Determine the dominant and secondary attachment styles (if any). Attachment styles include: Secure, Anxious, Avoidant, Fearful/Disorganized.
+- Create a short (3-4 sentences) personalized narrative analysis of the user's attachment style, providing deep insight and real-life examples where relevant.
+- Provide 2-3 practical, actionable tips for self-development, tailored to the user's attachment style.
+- All output should be in English.`,
 });
 
 const analyzeAttachmentStyleFlow = ai.defineFlow(

@@ -68,16 +68,16 @@ function ReportDisplay() {
     <div className="space-y-6">
         <Card className="text-center bg-primary/5">
             <CardHeader>
-                <CardTitle className="text-3xl">Profil Kelekatan Anda</CardTitle>
+                <CardTitle className="text-3xl">Your Attachment Profile</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col items-center gap-4">
                 <div>
-                    <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Gaya Dominan</h3>
+                    <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Dominant Style</h3>
                     <Badge variant="default" className="text-lg px-4 py-1 mt-1">{report.dominantStyle}</Badge>
                 </div>
                 {report.secondaryStyle && report.secondaryStyle.toLowerCase() !== 'none' && (
                 <div>
-                    <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Gaya Sekunder</h3>
+                    <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Secondary Style</h3>
                     <Badge variant="secondary" className="text-md px-3 py-1 mt-1">{report.secondaryStyle}</Badge>
                 </div>
                 )}
@@ -89,8 +89,8 @@ function ReportDisplay() {
           <CardHeader className="flex flex-row items-center gap-4">
              <Loader2 className="h-8 w-8 text-primary animate-spin" />
             <div>
-              <CardTitle className="text-2xl">Menganalisis Kemajuan Anda...</CardTitle>
-              <CardDescription>AI kami sedang membandingkan hasil Anda untuk melacak pertumbuhan Anda.</CardDescription>
+              <CardTitle className="text-2xl">Analyzing Your Progress...</CardTitle>
+              <CardDescription>Our AI is comparing your results to track your growth.</CardDescription>
             </div>
           </CardHeader>
         </Card>
@@ -101,17 +101,17 @@ function ReportDisplay() {
            <CardHeader className="flex flex-row items-center gap-4">
              <TrendingUp className="h-8 w-8 text-green-600 dark:text-green-400" />
              <div>
-                <CardTitle className="text-2xl text-green-900 dark:text-green-200">Laporan Kemajuan Anda</CardTitle>
-                <CardDescription className="text-green-700 dark:text-green-300">Lihat bagaimana gaya kelekatan Anda berkembang.</CardDescription>
+                <CardTitle className="text-2xl text-green-900 dark:text-green-200">Your Progress Report</CardTitle>
+                <CardDescription className="text-green-700 dark:text-green-300">See how your attachment style is evolving.</CardDescription>
              </div>
            </CardHeader>
            <CardContent className="space-y-4">
                 <div>
-                    <h4 className="font-semibold text-lg">Analisis Kemajuan</h4>
+                    <h4 className="font-semibold text-lg">Progress Analysis</h4>
                     <p className="text-base leading-relaxed">{progressReport.progressAnalysis}</p>
                 </div>
                 <div>
-                    <h4 className="font-semibold text-lg">Area untuk Pertumbuhan</h4>
+                    <h4 className="font-semibold text-lg">Areas for Growth</h4>
                     <p className="text-base leading-relaxed">{progressReport.areasForGrowth}</p>
                 </div>
            </CardContent>
@@ -122,8 +122,8 @@ function ReportDisplay() {
         <CardHeader className="flex flex-row items-center gap-4">
           <Lightbulb className="h-8 w-8 text-primary" />
           <div>
-            <CardTitle className="text-2xl">Wawasan yang Dipersonalisasi</CardTitle>
-            <CardDescription>Analisis yang dihasilkan AI dari pola respons Anda.</CardDescription>
+            <CardTitle className="text-2xl">Personalized Insights</CardTitle>
+            <CardDescription>An AI-generated analysis of your response patterns.</CardDescription>
           </div>
         </CardHeader>
         <CardContent>
@@ -135,8 +135,8 @@ function ReportDisplay() {
         <CardHeader className="flex flex-row items-center gap-4">
           <Target className="h-8 w-8 text-primary" />
           <div>
-            <CardTitle className="text-2xl">Tips untuk Bertumbuh</CardTitle>
-            <CardDescription>Saran yang dapat ditindaklanjuti untuk membantu Anda membangun koneksi yang lebih aman.</CardDescription>
+            <CardTitle className="text-2xl">Tips for Growth</CardTitle>
+            <CardDescription>Actionable advice to help you build more secure connections.</CardDescription>
           </div>
         </CardHeader>
         <CardContent>
@@ -157,18 +157,18 @@ function ReportDisplay() {
         <Link href="/quiz">
           <Button>
             <RefreshCw className="mr-2 h-4 w-4" />
-            Ulangi Kuis
+            Retake Quiz
           </Button>
         </Link>
         <Link href="/chat" passHref>
           <Button variant="outline">
               <Sparkles className="mr-2 h-4 w-4" />
-              Chat dengan AI
+              Chat with AI
           </Button>
         </Link>
         <Button variant="outline" disabled>
             <BookOpen className="mr-2 h-4 w-4" />
-            Pelajari Lebih Lanjut (Segera Hadir)
+            Learn More (Coming Soon)
         </Button>
       </div>
     </div>
@@ -179,7 +179,7 @@ function ReportDisplay() {
 export default function ReportPage() {
   return (
     <div className="container mx-auto max-w-3xl py-12 px-4">
-        <Suspense fallback={<div className="text-center">Memuat laporan Anda...</div>}>
+        <Suspense fallback={<div className="text-center">Loading your report...</div>}>
             <ReportDisplay />
         </Suspense>
     </div>
