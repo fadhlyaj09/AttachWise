@@ -131,18 +131,19 @@ export default function QuizPage() {
             className="space-y-4"
           >
             {[1, 2, 3, 4, 5].map(value => (
-              <div
+              <Label
                 key={value}
+                htmlFor={`q${currentQuestion.id}-r${value}`}
                 className={cn(
-                  "flex items-center space-x-3 p-4 border rounded-md transition-colors",
+                  "flex items-center space-x-3 p-4 border rounded-md transition-colors cursor-pointer",
                   answers[currentQuestion.id] === value && "bg-primary/10 border-primary"
                 )}
               >
                 <RadioGroupItem value={value.toString()} id={`q${currentQuestion.id}-r${value}`} />
-                <Label htmlFor={`q${currentQuestion.id}-r${value}`} className="flex-1 cursor-pointer text-base">
+                <span className="flex-1 text-base">
                   {ratingLabels[value-1]}
-                </Label>
-              </div>
+                </span>
+              </Label>
             ))}
           </RadioGroup>
           <div className="flex justify-between mt-8">
@@ -151,7 +152,7 @@ export default function QuizPage() {
               Back
             </Button>
             {currentStep < totalQuestions - 1 ? (
-              <Button onClick={handleNext} disabled={isLoading}>
+              <Button onClick={handleNext} disabled={isLoading || answers[currentQuestion.id] === undefined}>
                 Next
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
