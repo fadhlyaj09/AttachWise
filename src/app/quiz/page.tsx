@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -34,8 +35,8 @@ export default function QuizPage() {
   const handleNext = () => {
     if (answers[currentQuestion.id] === undefined) {
       toast({
-        title: 'Please select an answer',
-        description: 'You must select an answer to proceed.',
+        title: 'Harap pilih jawaban',
+        description: 'Anda harus memilih jawaban untuk melanjutkan.',
         variant: 'destructive',
       });
       return;
@@ -54,8 +55,8 @@ export default function QuizPage() {
   const handleSubmit = async () => {
     if (Object.keys(answers).length !== totalQuestions) {
        toast({
-        title: 'Incomplete Quiz',
-        description: 'Please answer all questions before submitting.',
+        title: 'Kuis Belum Selesai',
+        description: 'Harap jawab semua pertanyaan sebelum mengirim.',
         variant: 'destructive',
       });
       return;
@@ -100,15 +101,15 @@ export default function QuizPage() {
     } catch (error) {
       console.error('Failed to get analysis:', error);
       toast({
-        title: 'Analysis Failed',
-        description: 'There was an error getting your analysis. Please try again.',
+        title: 'Analisis Gagal',
+        description: 'Terjadi kesalahan saat mendapatkan analisis Anda. Silakan coba lagi.',
         variant: 'destructive',
       });
       setIsLoading(false);
     }
   };
 
-  const ratingLabels = ['Strongly Disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly Agree'];
+  const ratingLabels = ['Sangat Tidak Setuju', 'Tidak Setuju', 'Netral', 'Setuju', 'Sangat Setuju'];
 
 
   return (
@@ -117,7 +118,7 @@ export default function QuizPage() {
         <CardHeader>
           <Progress value={progress} className="mb-4" />
           <CardTitle className="text-2xl">
-            Question {currentStep + 1}/{totalQuestions}
+            Pertanyaan {currentStep + 1}/{totalQuestions}
           </CardTitle>
           <CardDescription className="text-lg pt-4 min-h-[6rem] flex items-center">{currentQuestion.text}</CardDescription>
         </CardHeader>
@@ -145,11 +146,11 @@ export default function QuizPage() {
           <div className="flex justify-between mt-8">
             <Button variant="outline" onClick={handleBack} disabled={currentStep === 0 || isLoading}>
               <ArrowLeft className="mr-2 h-4 w-4" />
-              Back
+              Kembali
             </Button>
             {currentStep < totalQuestions - 1 ? (
               <Button onClick={handleNext} disabled={isLoading}>
-                Next
+                Selanjutnya
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             ) : (
@@ -157,10 +158,10 @@ export default function QuizPage() {
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Analyzing...
+                    Menganalisis...
                   </>
                 ) : (
-                  'Get My Report'
+                  'Dapatkan Laporan Saya'
                 )}
               </Button>
             )}

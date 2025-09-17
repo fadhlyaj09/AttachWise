@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -49,7 +50,19 @@ const prompt = ai.definePrompt({
   name: 'analyzeAttachmentStylePrompt',
   input: {schema: AnalyzeAttachmentStyleInputSchema},
   output: {schema: AnalyzeAttachmentStyleOutputSchema},
-  prompt: `User answers:\n{% for question, answer in answers %}\n{{question}}: {{answer}}\n{% endfor %}\n\nAttachment Style Scores:\nAnxious: {{scores.anxious}}\nAvoidant: {{scores.avoidant}}\nSecure: {{scores.secure}}\n\nTask:\n- Determine the dominant and secondary attachment styles based on the user's answers and scores. Attachment styles include: Secure, Anxious, Avoidant, Fearful/Disorganized.\n- Create a brief (3-4 sentences) personalized analysis of the user's attachment style, providing deeper insights and real-life examples.\n- Provide 2-3 practical and actionable tips for self-improvement, tailored to the user's attachment style.\n\nOutput format: Dominant Style: [style], Secondary Style: [style or None], Insight: [analysis], Tips: [tip1, tip2, tip3] `,
+  prompt: `Anda adalah seorang psikolog ahli dalam teori kelekatan. Berdasarkan jawaban kuis dan skor pengguna, berikan analisis dalam Bahasa Indonesia.
+
+Jawaban Pengguna (diterjemahkan):
+{% for question, answer in answers %}\n{{question}}: {{answer}}\n{% endfor %}\n\nSkor Gaya Kelekatan:
+Cemas (Anxious): {{scores.anxious}}
+Menghindar (Avoidant): {{scores.avoidant}}
+Aman (Secure): {{scores.secure}}
+
+Tugas:
+- Tentukan gaya kelekatan dominan dan sekunder (jika ada). Gaya kelekatan meliputi: Aman (Secure), Cemas (Anxious), Menghindar (Avoidant), Takut/Tidak Teratur (Fearful/Disorganized).
+- Buat analisis naratif singkat (3-4 kalimat) yang dipersonalisasi tentang gaya kelekatan pengguna, berikan wawasan mendalam dan contoh kehidupan nyata jika relevan.
+- Berikan 2-3 tips praktis dan dapat ditindaklanjuti untuk pengembangan diri, yang disesuaikan dengan gaya kelekatan pengguna.
+- Semua output harus dalam Bahasa Indonesia.`,
 });
 
 const analyzeAttachmentStyleFlow = ai.defineFlow(

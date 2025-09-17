@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -45,23 +46,23 @@ const prompt = ai.definePrompt({
   output: {
     schema: TrackAttachmentStyleProgressOutputSchema,
   },
-  prompt: `You are an AI expert in attachment theory, analyzing changes in a user's attachment style over time.
+  prompt: `Anda adalah pakar AI dalam teori kelekatan, yang menganalisis perubahan gaya kelekatan pengguna dari waktu ke waktu. Semua respons harus dalam Bahasa Indonesia.
 
-Compare the user's previous and current quiz results to identify meaningful changes and areas for growth. A higher secure score is better. Lower anxious and avoidant scores are better.
+Bandingkan hasil kuis sebelumnya dan saat ini dari pengguna untuk mengidentifikasi perubahan yang berarti dan area untuk pertumbuhan. Skor 'aman' yang lebih tinggi lebih baik. Skor 'cemas' dan 'menghindar' yang lebih rendah lebih baik.
 
-Previous Scores:
-- Anxious: {{previousScores.anxious}}
-- Avoidant: {{previousScores.avoidant}}
-- Secure: {{previousScores.secure}}
+Skor Sebelumnya:
+- Cemas: {{previousScores.anxious}}
+- Menghindar: {{previousScores.avoidant}}
+- Aman: {{previousScores.secure}}
 
-Current Scores:
-- Anxious: {{currentScores.anxious}}
-- Avoidant: {{currentScores.avoidant}}
-- Secure: {{currentScores.secure}}
+Skor Saat Ini:
+- Cemas: {{currentScores.anxious}}
+- Menghindar: {{currentScores.avoidant}}
+- Aman: {{currentScores.secure}}
 
-Task:
-- Provide a concise, encouraging narrative analysis (3-4 sentences) of the user's progress. Highlight positive changes (e.g., increased security, decreased anxiety/avoidance) and explain what they might mean. If things have gotten worse, be gentle and frame it as an opportunity for awareness.
-- Identify 1-2 specific areas for continued growth based on the score changes. For example, if avoidance decreased but anxiety increased, suggest focusing on managing anxiety.
+Tugas:
+- Berikan analisis naratif yang singkat dan memberi semangat (3-4 kalimat) tentang kemajuan pengguna. Soroti perubahan positif (misalnya, peningkatan rasa aman, penurunan kecemasan/penghindaran) dan jelaskan apa artinya. Jika keadaan memburuk, bersikaplah lembut dan bingkai sebagai kesempatan untuk kesadaran.
+- Identifikasi 1-2 area spesifik untuk pertumbuhan berkelanjutan berdasarkan perubahan skor. Misalnya, jika penghindaran menurun tetapi kecemasan meningkat, sarankan untuk fokus pada pengelolaan kecemasan.
 `,
 });
 

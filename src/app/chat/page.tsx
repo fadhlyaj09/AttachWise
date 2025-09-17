@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
@@ -57,7 +58,7 @@ export default function ChatPage() {
       console.error('AI chat failed:', error);
       toast({
         title: 'Error',
-        description: 'Failed to get a response from the AI. Please try again.',
+        description: 'Gagal mendapatkan respons dari AI. Silakan coba lagi.',
         variant: 'destructive',
       });
       // remove the user message if the call fails
@@ -71,8 +72,8 @@ export default function ChatPage() {
     <div className="container mx-auto max-w-3xl h-[calc(100vh-8rem)] py-6 flex flex-col">
       <Card className="flex-1 flex flex-col">
         <CardHeader>
-          <CardTitle>AI Attachment Coach</CardTitle>
-          <CardDescription>Ask me anything about attachment styles, relationships, or your report.</CardDescription>
+          <CardTitle>Pelatih Kelekatan AI</CardTitle>
+          <CardDescription>Tanyakan apa saja tentang gaya kelekatan, hubungan, atau laporan Anda.</CardDescription>
         </CardHeader>
         <CardContent className="flex-1 flex flex-col">
           <ScrollArea className="flex-1 pr-4" ref={scrollAreaRef}>
@@ -80,7 +81,7 @@ export default function ChatPage() {
               {messages.length === 0 && (
                 <div className="text-center text-muted-foreground p-8">
                   <Bot className="mx-auto h-12 w-12 mb-4" />
-                  <p>Start the conversation by typing your question below.</p>
+                  <p>Mulai percakapan dengan mengetik pertanyaan Anda di bawah.</p>
                 </div>
               )}
               {messages.map(message => (
@@ -129,13 +130,13 @@ export default function ChatPage() {
             <Input
               value={input}
               onChange={e => setInput(e.target.value)}
-              placeholder="Type your message..."
+              placeholder="Ketik pesan Anda..."
               disabled={isLoading}
               className="flex-1"
             />
             <Button type="submit" disabled={isLoading || !input.trim()}>
               <ArrowUp className="h-4 w-4" />
-              <span className="sr-only">Send</span>
+              <span className="sr-only">Kirim</span>
             </Button>
           </form>
         </CardContent>

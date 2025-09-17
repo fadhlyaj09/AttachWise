@@ -1,3 +1,4 @@
+
 export type Question = {
   id: number;
   text: string;
@@ -8,73 +9,73 @@ export type Question = {
 export const questions: Question[] = [
   {
     id: 1,
-    text: 'I worry that my partner will stop loving me.',
+    text: 'Saya khawatir pasangan saya akan berhenti mencintai saya.',
     category: 'anxious',
     reverseScore: false,
   },
   {
     id: 2,
-    text: 'I find it easy to be affectionate with my partner.',
+    text: 'Saya merasa mudah untuk menunjukkan kasih sayang kepada pasangan saya.',
     category: 'secure',
     reverseScore: false,
   },
   {
     id: 3,
-    text: 'I value independence and self-sufficiency more than being in a relationship.',
+    text: 'Saya lebih menghargai kemandirian dan kecukupan diri daripada berada dalam suatu hubungan.',
     category: 'avoidant',
     reverseScore: false,
   },
   {
     id: 4,
-    text: 'I need a lot of reassurance that I am loved by my partner.',
+    text: 'Saya butuh banyak kepastian bahwa saya dicintai oleh pasangan saya.',
     category: 'anxious',
     reverseScore: false,
   },
   {
     id: 5,
-    text: 'I am confident my partner will be there for me when I need them.',
+    text: 'Saya yakin pasangan saya akan ada untuk saya saat saya membutuhkannya.',
     category: 'secure',
     reverseScore: false,
   },
   {
     id: 6,
-    text: 'I feel uncomfortable when my partner gets too emotionally close.',
+    text: 'Saya merasa tidak nyaman ketika pasangan saya menjadi terlalu dekat secara emosional.',
     category: 'avoidant',
     reverseScore: false,
   },
   {
     id: 7,
-    text: 'I am afraid that if my partner really knew me, they would not like me.',
+    text: 'Saya takut jika pasangan saya benar-benar mengenal saya, mereka tidak akan menyukai saya.',
     category: 'anxious',
     reverseScore: false,
   },
   {
     id: 8,
-    text: 'I am not worried about being abandoned.',
+    text: 'Saya tidak khawatir akan ditinggalkan.',
     category: 'secure',
     reverseScore: false,
   },
   {
     id: 9,
-    text: 'It is important for me to feel that my partner and I can rely on each other.',
+    text: 'Penting bagi saya untuk merasa bahwa saya dan pasangan bisa saling mengandalkan.',
     category: 'secure',
     reverseScore: false,
   },
   {
     id: 10,
-    text: 'I prefer not to depend on others or have others depend on me.',
+    text: 'Saya lebih suka tidak bergantung pada orang lain atau membuat orang lain bergantung pada saya.',
     category: 'avoidant',
     reverseScore: false,
   },
   {
     id: 11,
-    text: 'My desire for closeness sometimes scares people away.',
+    text: 'Keinginan saya untuk kedekatan terkadang membuat orang menjauh.',
     category: 'anxious',
     reverseScore: false,
   },
   {
     id: 12,
-    text: 'I don\'t like to share my private thoughts and feelings with my partner.',
+    text: 'Saya tidak suka berbagi pikiran dan perasaan pribadi saya dengan pasangan saya.',
     category: 'avoidant',
     reverseScore: false,
   },
