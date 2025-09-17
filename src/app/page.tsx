@@ -30,14 +30,14 @@ export default function Home() {
     <div className="flex flex-col">
       <section className="relative w-full pt-20 pb-24 md:pt-28 md:pb-32 text-center">
         <div className="container z-10 relative">
-          <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight mb-4">
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-4">
             Understand Your Connections.
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
             AttachWise uses AI to provide deep, personal insights into your attachment style. Discover how you connect with others and learn to build healthier relationships.
           </p>
           <Link href="/quiz">
-            <Button size="lg" className="font-bold">
+            <Button size="lg">
               Start the Quiz for Free
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
@@ -61,7 +61,7 @@ export default function Home() {
               <div className="bg-primary/10 p-4 rounded-full mb-4">
                 {feature.icon}
               </div>
-              <h3 className="text-xl font-headline font-semibold mb-2">{feature.title}</h3>
+              <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
               <p className="text-muted-foreground">{feature.description}</p>
             </div>
           ))}
@@ -72,7 +72,7 @@ export default function Home() {
         <div className="container max-w-4xl mx-auto">
           <Card className="shadow-lg">
             <CardHeader className="text-center">
-              <CardTitle className="text-2xl font-headline">How does it work?</CardTitle>
+              <CardTitle className="text-2xl">How does it work?</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6 text-center">
                 <p className="text-muted-foreground">

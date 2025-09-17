@@ -103,7 +103,7 @@ export default function QuizPage() {
       <Card className="shadow-lg">
         <CardHeader>
           <Progress value={progress} className="mb-4" />
-          <CardTitle className="text-2xl font-headline">
+          <CardTitle className="text-2xl">
             Question {currentStep + 1}/{totalQuestions}
           </CardTitle>
           <CardDescription className="text-lg pt-4 min-h-[6rem] flex items-center">{currentQuestion.text}</CardDescription>

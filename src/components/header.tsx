@@ -7,7 +7,7 @@ export function Header() {
       <div className="container flex h-14 max-w-screen-2xl items-center">
         <Link href="/" className="mr-6 flex items-center space-x-2">
           <Logo className="h-6 w-6" />
-          <span className="font-bold font-headline text-xl inline-block">AttachWise</span>
+          <span className="font-bold text-xl inline-block">AttachWise</span>
         </Link>
       </div>
     </header>

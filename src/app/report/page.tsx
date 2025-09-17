@@ -24,7 +24,7 @@ function ReportDisplay({ data }: { data: string | undefined }) {
     <div className="space-y-6">
         <Card className="text-center bg-primary/5">
             <CardHeader>
-                <CardTitle className="text-3xl font-headline">Your Attachment Profile</CardTitle>
+                <CardTitle className="text-3xl">Your Attachment Profile</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col items-center gap-4">
                 <div>
@@ -44,7 +44,7 @@ function ReportDisplay({ data }: { data: string | undefined }) {
         <CardHeader className="flex flex-row items-center gap-4">
           <Lightbulb className="h-8 w-8 text-primary" />
           <div>
-            <CardTitle className="text-2xl font-headline">Personalized Insight</CardTitle>
+            <CardTitle className="text-2xl">Personalized Insight</CardTitle>
             <CardDescription>An AI-generated analysis of your response patterns.</CardDescription>
           </div>
         </CardHeader>
@@ -57,7 +57,7 @@ function ReportDisplay({ data }: { data: string | undefined }) {
         <CardHeader className="flex flex-row items-center gap-4">
           <Target className="h-8 w-8 text-primary" />
           <div>
-            <CardTitle className="text-2xl font-headline">Tips for Growth</CardTitle>
+            <CardTitle className="text-2xl">Tips for Growth</CardTitle>
             <CardDescription>Actionable advice to help you build more secure connections.</CardDescription>
           </div>
         </CardHeader>
