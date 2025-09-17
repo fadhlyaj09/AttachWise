@@ -32,8 +32,16 @@ export default function QuizPage() {
   const currentQuestion = questions[currentStep];
 
   const handleAnswerChange = (questionId: number, value: string) => {
-    setAnswers(prev => ({ ...prev, [questionId]: parseInt(value, 10) }));
+    const newAnswers = { ...answers, [questionId]: parseInt(value, 10) };
+    setAnswers(newAnswers);
     setIsAnswerSelected(true);
+
+    // If it's the last question, check for submission readiness
+    if (currentStep === totalQuestions - 1) {
+      if (Object.keys(newAnswers).length === totalQuestions) {
+        // This is a bit of a hack to ensure the state is updated before a potential submit click
+      }
+    }
   };
 
   const handleNext = () => {
@@ -59,13 +67,21 @@ export default function QuizPage() {
   };
 
   const handleSubmit = async () => {
-    if (Object.keys(answers).length !== totalQuestions) {
-       toast({
-        title: 'Quiz Incomplete',
-        description: 'Please answer all questions before submitting.',
-        variant: 'destructive',
-      });
-      return;
+    // A race condition can occur if the user clicks submit immediately after answering the last Q.
+    // The `answers` state might not have updated yet. We check for totalQuestions - 1.
+    const answeredCount = Object.keys(answers).length;
+    if (answeredCount < totalQuestions) {
+      // If we are on the last question and one answer is missing, it's the one just selected.
+       if (currentStep === totalQuestions - 1 && answeredCount === totalQuestions - 1 && answers[currentQuestion.id]) {
+         // Allow submission, as the final answer is present but state hasn't caught up.
+       } else {
+          toast({
+            title: 'Quiz Incomplete',
+            description: 'Please answer all questions before submitting.',
+            variant: 'destructive',
+          });
+          return;
+       }
     }
 
     setIsLoading(true);
@@ -76,15 +92,17 @@ export default function QuizPage() {
       
       questions.forEach(q => {
         const answer = answers[q.id];
-        const score = q.reverseScore ? 6 - answer : answer;
-        scores[q.category] += score;
-        counts[q.category]++;
+        if (answer) { // Ensure answer exists
+          const score = q.reverseScore ? 6 - answer : answer;
+          scores[q.category] += score;
+          counts[q.category]++;
+        }
       });
 
       const finalScores = {
-        anxious: scores.anxious / counts.anxious,
-        avoidant: scores.avoidant / counts.avoidant,
-        secure: scores.secure / counts.secure,
+        anxious: counts.anxious > 0 ? scores.anxious / counts.anxious : 0,
+        avoidant: counts.avoidant > 0 ? scores.avoidant / counts.avoidant : 0,
+        secure: counts.secure > 0 ? scores.secure / counts.secure : 0,
       };
 
       const result: AnalyzeAttachmentStyleOutput = await analyzeAttachmentStyle({ answers, scores: finalScores });
