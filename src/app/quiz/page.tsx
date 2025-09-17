@@ -83,12 +83,12 @@ export default function QuizPage() {
 
       const result: AnalyzeAttachmentStyleOutput = await analyzeAttachmentStyle({ answers, scores: finalScores });
       
-      // Save current result to local storage for progress tracking
-      const previousResult = localStorage.getItem('attachmentReport');
       const reportToStore = { ...result, answers, scores: finalScores };
+      
+      const previousResult = localStorage.getItem('attachmentReport');
       localStorage.setItem('attachmentReport', JSON.stringify(reportToStore));
 
-      const reportData = encodeURIComponent(JSON.stringify(result));
+      const reportData = encodeURIComponent(JSON.stringify(reportToStore));
       const previousReportData = previousResult ? encodeURIComponent(previousResult) : undefined;
       
       let url = `/report?data=${reportData}`;

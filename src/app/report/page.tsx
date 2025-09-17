@@ -25,11 +25,11 @@ function ReportDisplay() {
   const [isLoadingProgress, setIsLoadingProgress] = useState(false);
 
   useEffect(() => {
-    if (prevData) {
+    if (prevData && data) {
       const analyzeProgress = async () => {
         setIsLoadingProgress(true);
         try {
-          const currentReport: StoredReport = JSON.parse(decodeURIComponent(data!));
+          const currentReport: StoredReport = JSON.parse(decodeURIComponent(data));
           const previousReport: StoredReport = JSON.parse(decodeURIComponent(prevData));
 
           const input = {
@@ -56,7 +56,7 @@ function ReportDisplay() {
     return notFound();
   }
 
-  let report: AnalyzeAttachmentStyleOutput;
+  let report: StoredReport;
   try {
     report = JSON.parse(decodeURIComponent(data));
   } catch (error) {
