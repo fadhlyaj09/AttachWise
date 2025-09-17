@@ -60,8 +60,8 @@ export default function QuizPage() {
   };
 
   const handleSubmit = async () => {
-    const answeredCount = Object.keys(answers).length;
-    if (answeredCount < totalQuestions) {
+    // Re-check answer count right before submitting to be absolutely sure.
+    if (Object.keys(answers).length < totalQuestions) {
         toast({
           title: 'Quiz Incomplete',
           description: 'Please answer all questions before submitting.',
@@ -166,7 +166,7 @@ export default function QuizPage() {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             ) : (
-              <Button onClick={handleSubmit} disabled={isLoading || Object.keys(answers).length < totalQuestions}>
+              <Button onClick={handleSubmit} disabled={isLoading || !isAnswerSelected}>
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
