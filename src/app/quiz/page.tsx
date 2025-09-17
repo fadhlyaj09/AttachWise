@@ -35,13 +35,6 @@ export default function QuizPage() {
     const newAnswers = { ...answers, [questionId]: parseInt(value, 10) };
     setAnswers(newAnswers);
     setIsAnswerSelected(true);
-
-    // If it's the last question, check for submission readiness
-    if (currentStep === totalQuestions - 1) {
-      if (Object.keys(newAnswers).length === totalQuestions) {
-        // This is a bit of a hack to ensure the state is updated before a potential submit click
-      }
-    }
   };
 
   const handleNext = () => {
@@ -67,21 +60,14 @@ export default function QuizPage() {
   };
 
   const handleSubmit = async () => {
-    // A race condition can occur if the user clicks submit immediately after answering the last Q.
-    // The `answers` state might not have updated yet. We check for totalQuestions - 1.
     const answeredCount = Object.keys(answers).length;
     if (answeredCount < totalQuestions) {
-      // If we are on the last question and one answer is missing, it's the one just selected.
-       if (currentStep === totalQuestions - 1 && answeredCount === totalQuestions - 1 && answers[currentQuestion.id]) {
-         // Allow submission, as the final answer is present but state hasn't caught up.
-       } else {
-          toast({
-            title: 'Quiz Incomplete',
-            description: 'Please answer all questions before submitting.',
-            variant: 'destructive',
-          });
-          return;
-       }
+        toast({
+          title: 'Quiz Incomplete',
+          description: 'Please answer all questions before submitting.',
+          variant: 'destructive',
+        });
+        return;
     }
 
     setIsLoading(true);
@@ -180,7 +166,7 @@ export default function QuizPage() {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             ) : (
-              <Button onClick={handleSubmit} disabled={isLoading}>
+              <Button onClick={handleSubmit} disabled={isLoading || Object.keys(answers).length < totalQuestions}>
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
